@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1015">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rajini Battle">
+<title>SUPERSTAR — Rajini Card Battle</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<script>
+window.__bip=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e;});
+</script>
+</head><body>
+<div id="net" hidden></div>
+
+<!-- Floating in-game chat bubbles -->
+<div id="chatOpp" class="cb cb-opp" hidden></div>
+<div id="chatMe" class="cb cb-me" hidden></div>
+
+<section class="scr" id="home">
+  <div class="brand">
+    <div class="kicker">ONLINE 1V1 CARD DUEL</div>
+    <h1>SUPERSTAR</h1>
+    <div class="sub">RAJINI CARD BATTLE</div>
+  </div>
+
+  <div class="panel">
+    <input id="name" maxlength="14" placeholder="Your name" autocomplete="off">
+    <button id="bCreate" class="primary">Create Room</button>
+    <div class="row">
+      <input id="jc" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off">
+      <button id="bJoin">Join</button>
+    </div>
+  </div>
+
+  <div class="row2">
+    <button id="bCol" class="alt">Collection</button>
+    <button id="bHow" class="alt">Rules</button>
+  </div>
+
+  <button id="bInstall" class="alt install" hidden>Install App</button>
+  <p id="err"></p>
+  <p id="stats"></p>
+  <button id="bMute" class="tiny">Sound: On</button>
+</section>
+
+<section class="scr" id="lobby" hidden>
+  <div class="kicker">ROOM CODE</div>
+  <div id="code"></div>
+  <div class="row2">
+    <button id="bCopy" class="alt">Share Code</button>
+    <button id="bChatLobby" class="alt chat-btn" disabled>Chat<span class="chat-dot" hidden></span></button>
+  </div>
+  <div class="panel players">
+    <div class="pl" id="p1"></div>
+    <div class="pl" id="p2"></div>
+  </div>
+  <p id="lh"></p>
+  <button id="start" class="primary" disabled>Start Match</button>
+  <button class="alt" id="bLeave1">Leave Room</button>
+</section>
+
+<section class="scr" id="battle" hidden>
+  <div class="hud">
+    <span class="pill" id="rd">1 / 20</span>
+    <div class="scoreboard">
+      <span class="sb-me">YOU <b id="scMe">0</b></span>
+      <span class="sb-sep">-</span>
+      <span class="sb-opp"><b id="scOpp">0</b> OPP</span>
+    </div>
+    <div class="hud-acts">
+      <button class="icon-btn chat-btn" id="bChatBattle" aria-label="Chat">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="chat-dot" hidden></span>
+      </button>
+      <button class="icon-btn" id="bMute2" aria-label="Toggle Sound">
+        <svg class="ic-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <svg class="ic-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+      <button class="icon-btn danger" id="bLeave2" aria-label="Leave">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="opp" class="slot"></div>
+
+  <div class="mid">
+    <div id="banner"></div>
+    <div id="tie"></div>
+  </div>
+
+  <div id="mine" class="slot"></div>
+
+  <div id="hint"></div>
+  <div class="row3">
+    <button data-s="power">POWER</button>
+    <button data-s="mass">MASS</button>
+    <button data-s="style">STYLE</button>
+  </div>
+</section>
+
+<section class="scr" id="end" hidden>
+  <div class="panel end-card">
+    <h1 id="eTitle"></h1>
+    <p id="eInfo"></p>
+    <button id="bRe" class="primary">Rematch</button>
+    <p id="eWait"></p>
+    <button class="alt" id="bHome">Back to Home</button>
+  </div>
+</section>
+
+<section class="scr" id="col" hidden>
+  <div class="col-head">
+    <h2 id="colT"></h2>
+    <button class="tiny" id="bBack1">Close</button>
+  </div>
+  <div id="grid"></div>
+</section>
+
+<section class="scr" id="how" hidden>
+  <div class="panel">
+    <h2>HOW TO PLAY</h2>
+    <p class="txt">1. Create a room and share the 4-letter code. Your friend taps Join.<br>
+    2. Each player receives 20 unique Rajini movie cards (40 unique total, no repeats).<br>
+    3. On your turn, choose POWER, MASS, or STYLE.<br>
+    4. The higher stat wins both cards (2 points) and picks next. Ties go to the pile for the next round winner.<br>
+    5. Tap Chat in the top bar anytime to send quick messages.<br>
+    6. The player with the most cards won after 20 rounds wins the match.</p>
+    <button class="alt" id="bBack2">Close</button>
+  </div>
+</section>
+
+<!-- Quick Chat Drawer -->
+<div id="chatDrawer" class="drawer-bg" hidden>
+  <div class="drawer">
+    <div class="drawer-head">
+      <span>MATCH CHAT</span>
+      <button type="button" id="chatClose" class="tiny">Close</button>
+    </div>
+    <div id="chatLog" class="chat-log"></div>
+    <div id="chatPhrases" class="chat-phrases"></div>
+    <form id="chatForm" class="chat-form">
+      <input id="chatIn" maxlength="60" placeholder="Type a message..." autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="./cards.js"></script>
+<script src="./game.js"></script>
+<script>
+if('serviceWorker' in navigator){
+  addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+  });
+}
+</script>
+</body></html>
